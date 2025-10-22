@@ -1,61 +1,34 @@
+ const express = require('express');
+ const app = express();
 
+ //load config from env file
+ require('dotenv').config();
+const PORT = process.env.PORT ||8000;
+ 
 
-
-
-// const express = require("express");
-// const app = express();
-// require("dotenv").config();
-// const PORT = process.env.PORT ||8000;
-
-
-// app.use(express.json());
-
-// const todoRoutes = require("./routes/todo");
-
-// app.use("/api/v1",todoRoutes);
-
-// app.listen(PORT, () => {
-//     console.log(`server started successfully at ${PORT}`);
-// })
-
-
-// // connect db
-
-// const dbconnect = require("./config/database");
-// dbconnect();
-
-// app.get("/" , (req , res) => {
-//     res.send (`<h1> hello bro kya haal </h1>`);
-
-// })
-
-
-const express = require("express");
-const app = express();
-require("dotenv").config();
-
-const PORT = process.env.PORT || 8000;
-
-// Middleware
+//middleware to parse json request body
 app.use(express.json());
 
-// Routes
-const todoRoutes = require("./routes/todo");
-app.use("/api/v1", todoRoutes);
 
-// Test route
-app.get("/", (req, res) => {
-    res.send(`<h1>Hello bro, kya haal</h1>`);
-});
+//import routes for TODO API
+const todoRoutes = require('./routes/todo');
 
-// Connect DB and start server
-const dbconnect = require("./config/database");
-dbconnect()
-    .then(() => {
-        app.listen(PORT, () => {
-            console.log(`🚀 Server started successfully at port ${PORT}`);
-        });
-    })
-    .catch((err) => {
-        console.error("❌ Failed to connect to DB:", err.message);
-    });
+
+//mount the todo API routes
+app.use("/api/v1",todoRoutes);
+
+
+//start server
+app.listen(PORT,() =>{
+    console.log(`server started successfully at ${PORT}`);
+})
+
+
+//connect to the database
+const dbconnect = require('./config/database');
+dbconnect();
+
+//default route
+app.get('/',(req , res) =>{
+    res.send("Welcome to my api")
+})
